@@ -7,6 +7,7 @@ import type {
   RelayEgressNetwork,
   StackProgress
 } from '@/types/host'
+import { hostPlatformLabel } from '@/lib/host'
 import {
   validateBuildProxy,
   validatePort,
@@ -199,7 +200,7 @@ function submit(): void {
   <BaseModal
     :open="modelValue"
     title="新建工作机"
-    :subtitle="server ? `将在「${server.name}」上创建一台隔离的 Claude 工作机` : '先选择一台服务器'"
+    :subtitle="server ? `将在「${server.name}」（${hostPlatformLabel(server)}）上创建一台隔离的 Claude 工作机` : '先选择一台服务器'"
     size="lg"
     :close-disabled="busy"
     @close="close"

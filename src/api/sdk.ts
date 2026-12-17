@@ -19,6 +19,9 @@ function unavailable(reason: string): ServerCraftPluginClient {
     capabilities: () => Promise.resolve([]),
     servers: () => fail('servers.list'),
     currentServer: () => fail('servers.current'),
+    hosts: {
+      list: () => fail('hosts.list')
+    },
     copyText: () => fail('copyText'),
     storageGet: () => fail('storage.get'),
     storageSet: () => fail('storage.set'),

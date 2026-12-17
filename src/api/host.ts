@@ -1,5 +1,6 @@
 import sc from './sdk'
 import type {
+  HostServerInfo,
   RelayEgressBinding,
   RelayEgressNetwork,
   StackEndpointOpened,
@@ -15,6 +16,18 @@ import type {
 } from '@/types/host'
 
 const LONG = { timeoutMs: 0 }
+
+/**
+ * 受管主机目录（SDK 1.3+）：包含 platform/access/arch/wslDistro/capabilities。
+ * 旧宿主没有 hosts.list 时回退到 servers.list（缺少平台字段，界面按 Linux 展示）。
+ */
+export async function listHosts(): Promise<HostServerInfo[]> {
+  const hosts = sc.hosts
+  if (hosts && typeof hosts.list === 'function') {
+    return await hosts.list()
+  }
+  return await sc.servers()
+}
 
 export function errorMessage(error: unknown): string {
   if (typeof error === 'string') return error

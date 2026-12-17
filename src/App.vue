@@ -6,6 +6,7 @@ import {
   bindRelayEgress,
   errorMessage,
   getStackStatus,
+  listHosts,
   listRelayEgresses,
   listStacks,
   openStackEndpoint,
@@ -17,6 +18,7 @@ import {
   subscribeStackProgress,
   writePluginStorage
 } from '@/api/host'
+import { hostPlatformLabel } from '@/lib/host'
 import CreateWorkstationModal from '@/components/CreateWorkstationModal.vue'
 import LogsModal from '@/components/LogsModal.vue'
 import RemoveWorkstationModal from '@/components/RemoveWorkstationModal.vue'
@@ -208,7 +210,7 @@ async function bootstrap(): Promise<void> {
     const info = await sc.ready.catch(() => null)
     hostInfo.value = info
     applyTheme(info?.theme)
-    const hostServers = await sc.servers()
+    const hostServers = await listHosts()
     servers.value = Array.isArray(hostServers) ? hostServers : []
     bindings.value = await readPluginStorage<Record<string, StoredBinding>>(BINDINGS_KEY, {})
     const remembered = await readPluginStorage<string>(LAST_SERVER_KEY, '')
@@ -533,7 +535,7 @@ onUnmounted(() => {
           >
             <option v-if="!servers.length" value="">还没有服务器</option>
             <option v-for="server in servers" :key="server.id" :value="server.id">
-              {{ server.name }}
+              {{ server.name }} · {{ hostPlatformLabel(server) }}
             </option>
           </select>
         </label>

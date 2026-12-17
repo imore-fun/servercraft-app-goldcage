@@ -28,6 +28,8 @@ GoldCage 原本是本机 Docker Desktop 上的一套隔离桌面。这个插件�
 - `stacks.*`：受控工作机栈（`servercraft.stack/1`）的校验、构建、启动、状态、日志、删除和
   回环入口；不开放任意 shell/任意宿主机挂载。
 - `egress.*`：列出 Relay 节点、创建工作机出口、吊销出口。
+- `hosts.*`：受管主机目录（`platform` / `access` / `arch` / `wslDistro` / `capabilities`），
+  主机选择器据此显示平台标识；旧宿主回退到 `servers.list`。
 - 权限：`servers:read`、`apps:open`、`stacks:read`、`stacks:write`、`stacks:open`、
   `egress:use`、`clipboard:write`。
 

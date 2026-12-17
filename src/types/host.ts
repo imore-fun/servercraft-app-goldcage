@@ -10,6 +10,16 @@ export interface HostServerInfo {
   group?: string
   status?: string
   agentAvailable?: boolean
+  /** 主机平台：linux | macos | windows（缺省按 linux） */
+  platform?: 'linux' | 'macos' | 'windows' | string
+  /** 访问方式：ssh | local（缺省按 ssh） */
+  access?: 'ssh' | 'local' | string
+  /** CPU 架构（如 x86_64 / arm64） */
+  arch?: string
+  /** Windows 主机的 WSL2 发行版 */
+  wslDistro?: string
+  /** 宿主推导的能力标签（hosts.list 返回）：server | workstation */
+  capabilities?: string[]
 }
 
 export interface HostReadyInfo {
@@ -36,6 +46,10 @@ export interface ServerCraftPluginClient {
   capabilities(): Promise<string[]>
   servers(): Promise<HostServerInfo[]>
   currentServer(): Promise<HostServerInfo | null>
+  /** 受管主机目录（SDK 1.3+）：比 servers() 多 platform/access/arch/wslDistro/capabilities */
+  hosts: {
+    list(): Promise<HostServerInfo[]>
+  }
   copyText?(text: string): Promise<{ copied: boolean }>
   storageGet?(key: string): Promise<unknown>
   storageSet?(key: string, value: unknown): Promise<unknown>
