@@ -1,0 +1,26 @@
+{
+  "name": "servercraft-app-goldcage",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ServerCraft 应用市场 bundle 应用：GoldCage 隔离 Claude 工作机",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.3",
+    "vitest": "^3.2.7",
+    "vue-tsc": "^2.1.10"
+  },
+  "packageManager": "pnpm@10.10.0"
+}

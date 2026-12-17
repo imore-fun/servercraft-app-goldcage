@@ -1,0 +1,39 @@
+{
+  "schema": "servercraft.app/2",
+  "id": "goldcage",
+  "title": "GoldCage",
+  "icon": "Lock",
+  "category": "tools",
+  "description": "在自有服务器上创建、打开和管理隔离的 Claude 工作机",
+  "version": "0.1.0",
+  "author": "ServerCraft",
+  "homepage": "https://github.com/imore-fun/servercraft-app-goldcage",
+  "minHostVersion": "0.2.0",
+  "permissions": [
+    "servers:read",
+    "apps:open",
+    "stacks:read",
+    "stacks:write",
+    "stacks:open",
+    "egress:use",
+    "clipboard:write"
+  ],
+  "entry": {
+    "type": "bundle",
+    "url": "https://imore-fun.github.io/servercraft-app-goldcage/app.js?v=0.1.0",
+    "format": "classic"
+  },
+  "commands": [
+    {
+      "id": "open",
+      "title": "GoldCage 工作机"
+    }
+  ],
+  "window": {
+    "defaultWidth": 1180,
+    "defaultHeight": 820,
+    "minWidth": 760,
+    "minHeight": 560,
+    "singleton": true
+  }
+}
