@@ -1,0 +1,8 @@
+{
+  "schema": "servercraft.marketplace/2",
+  "apps": [
+    {
+      "manifest": "https://imore-fun.github.io/servercraft-app-goldcage/app.json"
+    }
+  ]
+}
