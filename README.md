@@ -1,6 +1,6 @@
 # servercraft-app-goldcage
 
-ServerCraft 的独立 GoldCage 插件：**在自己的服务器上创建、打开和管理隔离的 Claude 工作机**。
+ServerCraft 的独立 GoldCage 插件：**在自己的受管主机上创建、打开和管理隔离的 Claude 工作机**。
 
 这不是 jidouqie 的官方客户端。GoldCage 的上游代码、许可和边界见 [UPSTREAM.md](UPSTREAM.md)。
 
@@ -11,7 +11,7 @@ GoldCage 原本是本机 Docker Desktop 上的一套隔离桌面。这个插件�
 
 - **工作机是对象**：一台工作机有自己的 Claude 登录数据、浏览器资料、机器身份、显示端口和
   一个固定出口；用户看到的是「打开桌面 / 停止 / 启动 / 日志 / 删除」，不是容器和端口。
-- **一台服务器可以有多台工作机**：每台有独立数据卷和 Relay 工作机出口，共享已经构建好的
+- **一台主机可以有多台工作机**：每台有独立数据卷和 Relay 工作机出口，共享已经构建好的
   GoldCage 桌面镜像。
 - **默认用 RelayCraft 做出网**：选一个 Relay 节点，ServerCraft 为该工作机创建独立的
   「工作机出口」；这个工作机只从该节点出网，节点不可用时不自动切换。没有 Relay 的用户可以
@@ -37,14 +37,17 @@ Relay 侧需要 RelayCraft **0.4** 的工作机出口支持和 `relay-gateway` �
 需要一套控制面；原有节点可直接复用，同一节点可以同时服务普通 Relay 用户和多台工作机。
 每台工作机在 Relay 中占一条独立 grant，有自己的凭证、轮换、用量和吊销关系。
 
-这台服务器还需要 Docker Compose（v2）、`/dev/net/tun`，以及足够的内存/磁盘。插件不会自动
-安装 Docker、改内核或配置你的代理；创建前的预检会明确给出缺失项。
+受管主机当前支持 **Linux SSH** 与 **Windows SSH**。Linux 主机需要 Docker Engine + Compose
+（v2）、`/dev/net/tun` 和足够的内存/磁盘；Windows 主机由 ServerCraft 通过 **WSL2 Ubuntu
+里的 Docker Engine** 运行 Linux 容器。ServerCraft 的主机编辑页可以检查并准备 GoldCage
+运行环境（启用 WSL2 时可能需要一次 Windows 重启）；插件只做预检，不会自己安装 Docker
+或改内核。macOS 与本机 Docker 模式暂未纳入本轮验收。
 
 ## 使用
 
 1. 在 ServerCraft 应用市场安装 **GoldCage**。先按 RelayCraft 的方式部署控制面和至少一个
    出口节点（或准备一个 Docker 容器网络能访问的 SOCKS5）。
-2. 打开 GoldCage，选择服务器，点「新建工作机」。
+2. 打开 GoldCage，选择主机（Linux 服务器、Windows 主机等），点「新建工作机」。
 3. 填名字，选一个 **RelayCraft 固定出口**（推荐）或「已有 SOCKS5」。内存默认 6GB、显示
    倍率默认 2×；更多设置里可以改内存、倍率和可选的构建代理。
 4. 点「创建并启动」。第一次会：
