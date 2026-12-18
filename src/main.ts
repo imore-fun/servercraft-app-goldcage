@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import sc from './api/sdk'
+import './lib/core'
 import './styles.css'
 
 function ensureMountPoint(): HTMLElement {
