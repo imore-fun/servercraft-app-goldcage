@@ -15,8 +15,8 @@ export const RELAY_GATEWAY_IMAGE = 'ghcr.io/imorefun/relay-gateway:0.4.0'
  * Keep the URL pinned to an immutable tag/commit whenever this hash changes.
  */
 export const DESKTOP_SOURCE_URL =
-  'https://cdn.jsdelivr.net/gh/imore-fun/servercraft-app-goldcage@workstation-v0.1.1/assets/workstation-desktop.tar.gz'
+  'https://cdn.jsdelivr.net/gh/imore-fun/servercraft-app-goldcage@workstation-v0.1.2/assets/workstation-desktop.tar.gz'
 export const DESKTOP_SOURCE_SHA256 =
-  'a45ea00e1dde396b1e6e13bb4f3d6fc84da3fab4b33ee585bd3f04e92edce520'
+  '76e6e6ed6cd089f9391a318e419b71324e310f3f186ca0a46b624f9919261cd3'
 
 export const DESKTOP_DOCKERFILE = 'Dockerfile'
