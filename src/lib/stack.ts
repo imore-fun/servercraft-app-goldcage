@@ -251,7 +251,10 @@ export function buildGoldCageStack(input: BuildStackInput): StackSpec {
     env: desktopEnvironment(input.displayScale),
     shmSize: '2gb',
     memLimit: input.memoryLimit,
-    tmpfs: ['/sys/devices/virtual/dmi/id:size=1m,mode=0755'],
+    // 上游只在 Docker Desktop（Mac/Windows 的桌面引擎）里按需启用 DMI tmpfs；
+    // ServerCraft 当前支持的是原生 Docker Engine（hhomedev、Windows WSL2），
+    // runc 无法在 /sys/devices/virtual/dmi/id 上创建 tmpfs 挂载点（镜像里该路径不在
+    // overlay rootfs 中）。不伪造 DMI 不影响 GoldCage 桌面，因此这里不生成该挂载。
     fileMounts: [{ file: 'resolv.conf', target: '/etc/resolv.conf', readOnly: true }],
     volumeMounts: [
       { volume: dataVol, target: '/config' },
