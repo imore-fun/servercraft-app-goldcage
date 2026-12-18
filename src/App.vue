@@ -10,6 +10,7 @@ import {
   listRelayEgresses,
   listStacks,
   openStackEndpoint,
+  openDesktopWindow,
   planStack,
   readPluginStorage,
   removeStack,
@@ -374,12 +375,23 @@ async function openWorkstation(summary: StackSummary): Promise<void> {
   busyMap[summary.id] = 'open'
   try {
     const result = await openStackEndpoint(server.id, summary.id, WORKSTATION_ENDPOINT)
-    // 宿主在系统浏览器里打开了本地回环入口。保留 URL 作为复制/后备地址，
-    // 避免在 opaque sandbox iframe 里依赖受限制的 window.open。
-    announce('info', '桌面入口已准备好。如果浏览器没有弹出，点这里打开；也可以复制这个本机地址。', {
-      url: result.url,
-      href: result.url
-    })
+    try {
+      await openDesktopWindow({
+        serverId: server.id,
+        title: `${summary.title} · 桌面`,
+        url: result.url
+      })
+      announce(
+        'success',
+        `已在 ServerCraft 的窗口中打开「${summary.title}」。如果看不到，请从底部任务栏或 Mission Control 切过去。`
+      )
+    } catch (windowError) {
+      announce(
+        'info',
+        `桌面入口已准备好，但宿主无法打开内嵌窗口（${errorMessage(windowError)}）。可点这里在新浏览器标签打开。`,
+        { url: result.url, href: result.url }
+      )
+    }
   } catch (caught) {
     announce('error', `打开桌面失败：${errorMessage(caught)}`)
   } finally {

@@ -131,6 +131,18 @@ export function openStackEndpoint(
   }, LONG) as Promise<StackEndpointOpened>
 }
 
+/** 在 ServerCraft 桌面的内置窗口里显示本机 Workstation 入口。 */
+export function openDesktopWindow(input: {
+  serverId: string
+  title: string
+  url: string
+}): Promise<{ windowId: string }> {
+  return sc.request('apps.open', {
+    appId: 'workstation-desktop',
+    params: input
+  }) as Promise<{ windowId: string }>
+}
+
 export function subscribeStackProgress(
   handler: (event: StackProgress) => void
 ): UnlistenFn {
