@@ -70,7 +70,7 @@ export function listStacks(serverId: string): Promise<StackSummary[]> {
 }
 
 export function planStack(serverId: string, spec: StackSpec): Promise<StackPlan> {
-  return sc.request('stacks.plan', { serverId, spec }) as Promise<StackPlan>
+  return sc.request('stacks.plan', { serverId, spec }, LONG) as Promise<StackPlan>
 }
 
 export function applyStack(serverId: string, spec: StackSpec): Promise<StackReport> {
@@ -78,7 +78,7 @@ export function applyStack(serverId: string, spec: StackSpec): Promise<StackRepo
 }
 
 export function getStackStatus(serverId: string, stackId: string): Promise<StackStatus> {
-  return sc.request('stacks.status', { serverId, stackId }) as Promise<StackStatus>
+  return sc.request('stacks.status', { serverId, stackId }, LONG) as Promise<StackStatus>
 }
 
 export function stackAction(
@@ -104,7 +104,7 @@ export function getStackLogs(
     stackId,
     ...(service ? { service } : {}),
     tail
-  }).then((result) => (typeof result === 'string' ? result : JSON.stringify(result ?? '')))
+  }, LONG).then((result) => (typeof result === 'string' ? result : JSON.stringify(result ?? '')))
 }
 
 export function removeStack(
@@ -128,7 +128,7 @@ export function openStackEndpoint(
     serverId,
     stackId,
     endpoint
-  }) as Promise<StackEndpointOpened>
+  }, LONG) as Promise<StackEndpointOpened>
 }
 
 export function subscribeStackProgress(
