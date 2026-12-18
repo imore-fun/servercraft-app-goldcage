@@ -1,9 +1,9 @@
 {
-  "name": "servercraft-app-goldcage",
+  "name": "servercraft-app-workstation",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "ServerCraft 应用市场 bundle 应用：GoldCage 隔离 Claude 工作机",
+  "description": "ServerCraft 应用市场 bundle 应用：Workstation 隔离 Claude 工作机",
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",

@@ -1,1 +1,0 @@
-8a1f342694a304ca921c713618c87f584cdc6ce8a873309397606b680a4cd0db  /Users/buwenkang/workspace/tauri/servercraft-app-goldcage/assets/upstream/goldcage-01632c7c1931.tar.gz

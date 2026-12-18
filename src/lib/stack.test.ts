@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import { UPSTREAM_SOURCE_SHA256 } from './release'
 import {
-  buildGoldCageStack,
+  buildWorkstationStack,
   makeStackId,
   pickHostPort,
   validateBuildProxy,
@@ -14,7 +11,7 @@ import type { RelayEgressBinding } from '@/types/host'
 
 const binding: RelayEgressBinding = {
   workloadId: 'w_test',
-  workloadName: 'GoldCage · 研发',
+  workloadName: 'Workstation · 研发',
   controlServerId: 'server-control',
   nodeId: 'n_tokyo',
   nodeName: '东京-1',
@@ -26,7 +23,7 @@ const binding: RelayEgressBinding = {
 
 function input(overrides: Partial<BuildStackInput> = {}): BuildStackInput {
   return {
-    stackId: 'goldcage-1234abcd',
+    stackId: 'workstation-1234abcd',
     name: '研发',
     serverName: '机房 A',
     hostPort: 3123,
@@ -37,13 +34,13 @@ function input(overrides: Partial<BuildStackInput> = {}): BuildStackInput {
   }
 }
 
-describe('buildGoldCageStack', () => {
+describe('buildWorkstationStack', () => {
   it('builds a relay stack pinned to the one supplied node without exposing a host gateway port', () => {
-    const spec = buildGoldCageStack(input())
+    const spec = buildWorkstationStack(input())
 
     expect(spec.schema).toBe('servercraft.stack/1')
-    expect(spec.id).toBe('goldcage-1234abcd')
-    expect(spec.app).toBe('goldcage')
+    expect(spec.id).toBe('workstation-1234abcd')
+    expect(spec.app).toBe('workstation')
     expect(spec.services.map((service) => service.id)).toEqual([
       'relay-gateway',
       'net',
@@ -91,7 +88,7 @@ describe('buildGoldCageStack', () => {
   })
 
   it('uses the manual upstream address and omits the relay gateway when egress is socks5', () => {
-    const spec = buildGoldCageStack(
+    const spec = buildWorkstationStack(
       input({ egress: { kind: 'socks5', host: '192.168.1.20', port: 7890 } })
     )
     expect(spec.services.map((service) => service.id)).toEqual(['net', 'desktop'])
@@ -105,8 +102,8 @@ describe('buildGoldCageStack', () => {
   })
 
   it('only passes build-time proxy args when explicitly configured', () => {
-    expect(buildGoldCageStack(input()).builds?.[0].args).toBeUndefined()
-    const withProxy = buildGoldCageStack(
+    expect(buildWorkstationStack(input()).builds?.[0].args).toBeUndefined()
+    const withProxy = buildWorkstationStack(
       input({ buildProxy: 'http://10.0.0.2:8080' })
     )
     expect(withProxy.builds?.[0].args).toEqual({
@@ -122,14 +119,14 @@ describe('buildGoldCageStack', () => {
   })
 
   it('keeps the isolation-relevant desktop environment and does not expose a runtime proxy URL', () => {
-    const desktop = buildGoldCageStack(input()).services.find(
+    const desktop = buildWorkstationStack(input()).services.find(
       (service) => service.id === 'desktop'
     )!
     expect(desktop.env).toMatchObject({
       TZ: 'America/Los_Angeles',
       LANG: 'en_US.UTF-8',
       SELKIES_ENCODER: 'h264enc,jpeg',
-      TITLE: 'Desktop'
+      TITLE: 'Workstation'
     })
     expect(desktop.env?.HTTP_PROXY).toBeUndefined()
     expect(desktop.env?.HTTPS_PROXY).toBeUndefined()
@@ -139,16 +136,16 @@ describe('buildGoldCageStack', () => {
 
 describe('identifiers and validation helpers', () => {
   it('always produces a legal and unused stack id', () => {
-    const id = makeStackId(['goldcage-aaaaaaaa'])
-    expect(id).toMatch(/^goldcage-[a-f0-9]{8}$/)
-    expect(id).not.toBe('goldcage-aaaaaaaa')
+    const id = makeStackId(['workstation-aaaaaaaa'])
+    expect(id).toMatch(/^workstation-[a-f0-9]{8}$/)
+    expect(id).not.toBe('workstation-aaaaaaaa')
   })
 
   it('allocates a loopback host port while avoiding known endpoints', () => {
-    const first = pickHostPort('goldcage-1234abcd', [])
+    const first = pickHostPort('workstation-1234abcd', [])
     expect(first).toBeGreaterThanOrEqual(3101)
     expect(first).toBeLessThan(4000)
-    const second = pickHostPort('goldcage-1234abcd', [first])
+    const second = pickHostPort('workstation-1234abcd', [first])
     expect(second).not.toBe(first)
   })
 
@@ -159,12 +156,5 @@ describe('identifiers and validation helpers', () => {
     expect(validateBuildProxy('')).toBeNull()
     expect(validateBuildProxy('http://127.0.0.1:7890')).toBeNull()
     expect(validateBuildProxy('socks5://127.0.0.1:7890')).toBeTruthy()
-  })
-})
-
-describe('pinned upstream artifact', () => {
-  it('matches the checksum pinned by the plugin', () => {
-    const archive = readFileSync('assets/upstream/goldcage-01632c7c1931.tar.gz')
-    expect(createHash('sha256').update(archive).digest('hex')).toBe(UPSTREAM_SOURCE_SHA256)
   })
 })

@@ -9,7 +9,7 @@ function unavailable(reason: string): ServerCraftPluginClient {
     Promise.reject(new Error(`${reason}：${method} 不可用`))
   return {
     ready: Promise.resolve({
-      appId: 'goldcage',
+      appId: 'workstation',
       theme: 'dark',
       locale: 'zhCN',
       permissions: []

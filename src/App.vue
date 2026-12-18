@@ -24,7 +24,7 @@ import LogsModal from '@/components/LogsModal.vue'
 import RemoveWorkstationModal from '@/components/RemoveWorkstationModal.vue'
 import WorkstationCard from '@/components/WorkstationCard.vue'
 import {
-  buildGoldCageStack,
+  buildWorkstationStack,
   makeStackId,
   pickHostPort
 } from '@/lib/stack'
@@ -88,7 +88,7 @@ const removeError = ref('')
 const selectedServer = computed(() => servers.value.find((server) => server.id === serverId.value))
 const workstations = computed(() =>
   stacks.value
-    .filter((item) => item.app === WORKSTATION_APP_ID || item.id.startsWith('goldcage-'))
+    .filter((item) => item.app === WORKSTATION_APP_ID || item.id.startsWith('workstation-') || item.id.startsWith('goldcage-'))
     .slice()
     .sort((a, b) => {
       if (a.id === highlightedId.value) return -1
@@ -182,7 +182,7 @@ async function loadServerData(): Promise<void> {
     const list = await listStacks(requestedServer)
     if (seq !== loadSeq) return
     stacks.value = list.filter(
-      (item) => item.app === WORKSTATION_APP_ID || item.id.startsWith('goldcage-')
+      (item) => item.app === WORKSTATION_APP_ID || item.id.startsWith('workstation-') || item.id.startsWith('goldcage-')
     )
     for (const key of Object.keys(statusMap)) delete statusMap[key]
     for (const key of Object.keys(statusErrorMap)) delete statusErrorMap[key]
@@ -290,8 +290,8 @@ async function createWorkstation(input: CreateWorkstationRequest): Promise<void>
     }
     const preflightSpec =
       input.egress.mode === 'relay'
-        ? buildGoldCageStack({ ...base, egress: { kind: 'relay', binding: placeholderBinding() } })
-        : buildGoldCageStack({ ...base, egress: { kind: 'socks5', ...input.egress } })
+        ? buildWorkstationStack({ ...base, egress: { kind: 'relay', binding: placeholderBinding() } })
+        : buildWorkstationStack({ ...base, egress: { kind: 'socks5', ...input.egress } })
 
     const plan: StackPlan = await planStack(server.id, preflightSpec)
     if (!plan.ok) {
@@ -308,7 +308,7 @@ async function createWorkstation(input: CreateWorkstationRequest): Promise<void>
       bound = await bindRelayEgress({
         controlServerId: input.egress.controlServerId,
         nodeId: input.egress.nodeId,
-        name: `GoldCage · ${input.name}`.slice(0, 100),
+        name: `Workstation · ${input.name}`.slice(0, 100),
         ownerLabel: `${server.name} / ${input.name} · ${stackId}`.slice(0, 220)
       })
       await setBinding(stackId, {
@@ -320,7 +320,7 @@ async function createWorkstation(input: CreateWorkstationRequest): Promise<void>
         createdAt: caAt
       })
       bindingSaved = true
-      finalSpec = buildGoldCageStack({ ...base, egress: { kind: 'relay', binding: bound } })
+      finalSpec = buildWorkstationStack({ ...base, egress: { kind: 'relay', binding: bound } })
     }
 
     createBusyLabel.value = '正在准备工作机（首次构建可能较久）…'
@@ -518,7 +518,7 @@ onUnmounted(() => {
         </div>
         <div>
           <div class="brand-line">
-            <h1>GoldCage</h1>
+            <h1>Workstation</h1>
             <span class="brand-tag">工作机</span>
           </div>
           <p class="brand-sub">在自己的服务器上，给 Claude 一台独立的电脑。</p>
@@ -558,14 +558,14 @@ onUnmounted(() => {
       </div>
       <div v-else-if="bootError" class="page-state error-state">
         <div class="state-symbol">!</div>
-        <h2>GoldCage 还没有连上 ServerCraft</h2>
+        <h2>Workstation 还没有连上 ServerCraft</h2>
         <p>{{ bootError }}</p>
         <p class="muted">请从 ServerCraft 的应用市场打开这个应用；需要 ServerCraft 0.2.0 或更高版本。</p>
       </div>
       <div v-else-if="!servers.length" class="page-state">
         <div class="state-symbol">＋</div>
         <h2>先在 ServerCraft 里添加一台服务器</h2>
-        <p>GoldCage 需要一台装有 Linux、Docker Compose 和 <code>/dev/net/tun</code> 的服务器来承载工作机。</p>
+        <p>Workstation 需要一台装有 Linux、Docker Compose 和 <code>/dev/net/tun</code> 的服务器来承载工作机。</p>
       </div>
       <template v-else>
         <section class="lede">
@@ -648,7 +648,7 @@ onUnmounted(() => {
           </div>
           <h3>这里还没有工作机</h3>
           <p>
-            先准备一个固定出口（RelayCraft 节点或已有的 SOCKS5），然后创建第一台 GoldCage 工作机。
+            先准备一个固定出口（RelayCraft 节点或已有的 SOCKS5），然后创建第一台 Workstation 工作机。
             第一次构建桌面镜像需要一些时间。
           </p>
           <button class="btn btn-primary" type="button" @click="openCreate">＋ 新建第一台工作机</button>
@@ -672,10 +672,8 @@ onUnmounted(() => {
         </div>
 
         <p class="footnote">
-          GoldCage 由
-          <a href="https://github.com/jidouqie/goldcage" target="_blank" rel="noopener noreferrer">jidouqie</a>
-          开源，遵循 PolyForm 非商业许可。工作机隔离的是 Claude 看到的电脑环境，不是防恶意代码的沙箱；
-          请遵守 Claude 的使用条款，不要把它当成“防封号”或匿名保证。
+          工作机隔离的是 Claude 看到的电脑环境，不是防恶意代码的沙箱；请遵守 Claude 的使用条款，
+          不要把它当成“防封号”或匿名保证。
           <span class="footnote-version">插件 v{{ APP_VERSION }} · 宿主 {{ hostInfo?.hostVersion || '未知' }}</span>
         </p>
       </template>
@@ -709,7 +707,7 @@ onUnmounted(() => {
       v-if="removeTarget"
       :open="removeOpen"
       :title="removeTarget.summary.title"
-      :name="removeTarget.summary.title.replace(/^GoldCage\s*[·:：-]\s*/, '').trim() || removeTarget.summary.id"
+      :name="removeTarget.summary.title.replace(/^Workstation\s*[·:：-]\s*/, '').trim() || removeTarget.summary.id"
       :stack-id="removeTarget.summary.id"
       :binding="removeTarget.binding"
       :busy="removeBusy"

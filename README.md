@@ -1,23 +1,21 @@
-# servercraft-app-goldcage
+# servercraft-app-workstation
 
-ServerCraft 的独立 GoldCage 插件：**在自己的受管主机上创建、打开和管理隔离的 Claude 工作机**。
-
-这不是 jidouqie 的官方客户端。GoldCage 的上游代码、许可和边界见 [UPSTREAM.md](UPSTREAM.md)。
+ServerCraft 的独立 Workstation 插件：**在自己的受管主机上创建、打开和管理隔离的 Claude 工作机**。
 
 ## 它解决什么
 
-GoldCage 原本是本机 Docker Desktop 上的一套隔离桌面。这个插件把它放进 ServerCraft 的
+Workstation 原本是本机 Docker Desktop 上的一套隔离桌面。这个插件把它放进 ServerCraft 的
 「操作系统」里：
 
 - **工作机是对象**：一台工作机有自己的 Claude 登录数据、浏览器资料、机器身份、显示端口和
   一个固定出口；用户看到的是「打开桌面 / 停止 / 启动 / 日志 / 删除」，不是容器和端口。
 - **一台主机可以有多台工作机**：每台有独立数据卷和 Relay 工作机出口，共享已经构建好的
-  GoldCage 桌面镜像。
+  Workstation 桌面镜像。
 - **默认用 RelayCraft 做出网**：选一个 Relay 节点，ServerCraft 为该工作机创建独立的
   「工作机出口」；这个工作机只从该节点出网，节点不可用时不自动切换。没有 Relay 的用户可以
   在高级选项里填已有的 SOCKS5。
-- **控制面在 ServerCraft**：没有单独的 GoldCage 网页后台。ServerCraft 管服务器、资源检查、
-  出口、生命周期和本机入口；GoldCage 自己的桌面仍是实际工作的地方。
+- **控制面在 ServerCraft**：没有单独的 Workstation 网页后台。ServerCraft 管服务器、资源检查、
+  出口、生命周期和本机入口；Workstation 自己的桌面仍是实际工作的地方。
 - **不暴露桌面端口**：桌面只监听服务器的回环地址，由 ServerCraft 建 SSH 隧道送到操作者
   本机的回环地址，再由宿主尝试在系统浏览器打开（插件同时保留可复制的本机地址）。
 
@@ -39,15 +37,15 @@ Relay 侧需要 RelayCraft **0.4** 的工作机出口支持和 `relay-gateway` �
 
 受管主机当前支持 **Linux SSH** 与 **Windows SSH**。Linux 主机需要 Docker Engine + Compose
 （v2）、`/dev/net/tun` 和足够的内存/磁盘；Windows 主机由 ServerCraft 通过 **WSL2 Ubuntu
-里的 Docker Engine** 运行 Linux 容器。ServerCraft 的主机编辑页可以检查并准备 GoldCage
+里的 Docker Engine** 运行 Linux 容器。ServerCraft 的主机编辑页可以检查并准备 Workstation
 运行环境（启用 WSL2 时可能需要一次 Windows 重启）；插件只做预检，不会自己安装 Docker
 或改内核。macOS 与本机 Docker 模式暂未纳入本轮验收。
 
 ## 使用
 
-1. 在 ServerCraft 应用市场安装 **GoldCage**。先按 RelayCraft 的方式部署控制面和至少一个
+1. 在 ServerCraft 应用市场安装 **Workstation**。先按 RelayCraft 的方式部署控制面和至少一个
    出口节点（或准备一个 Docker 容器网络能访问的 SOCKS5）。
-2. 打开 GoldCage，选择主机（Linux 服务器、Windows 主机等），点「新建工作机」。
+2. 打开 Workstation，选择主机（Linux 服务器、Windows 主机等），点「新建工作机」。
 3. 填名字，选一个 **RelayCraft 固定出口**（推荐）或「已有 SOCKS5」。内存默认 6GB、显示
    倍率默认 1×；更多设置里可以改内存、倍率和可选的构建代理。2× 更清晰，但像素量和带宽约
    为 1× 的三倍，浏览器窗口较宽时还可能触发 Selkies 的 4080 像素宽度上限导致鼠标坐标偏移；
@@ -55,12 +53,12 @@ Relay 侧需要 RelayCraft **0.4** 的工作机出口支持和 `relay-gateway` �
 4. 点「创建并启动」。第一次会：
    - 检查服务器环境；
    - 为该工作机创建 Relay 工作机出口（一次性登记凭证只交给连接器）；
-   - 获取固定源码归档、校验 SHA-256、在服务器上构建 GoldCage desktop 镜像；
+   - 获取固定源码归档、校验 SHA-256、在服务器上构建 Workstation desktop 镜像；
    - 写入配置并启动 `relay-gateway` → `net` → `desktop`；
    - 等待桌面端口就绪并记录。
    这可能需要较长时间，界面会显示构建/启动阶段。已经构建过的镜像会被复用。
-5. 创建成功后点击「打开桌面」。宿主会在系统浏览器打开 GoldCage 自己的桌面；在里面
-   可以正常使用 Claude Desktop、Claude Code、Chrome 和 GoldCage 自带的自检/更新。
+5. 创建成功后点击「打开桌面」。宿主会在系统浏览器打开 Workstation 自己的桌面；在里面
+   可以正常使用 Claude Desktop、Claude Code、Chrome 和 Workstation 自带的自检/更新。
 
 工作机卡片上的「出口 · 节点名 · 固定」表示它只固定用那个 Relay 节点。每台工作机只绑定一个
 出口，不支持桌面里按应用分流。删除时默认保留登录数据；选择永久删除数据需要再次输入名字确认。
@@ -74,7 +72,7 @@ ServerCraft 控制面（应用 / 本机入口）
   │ 打开：SSH 隧道 127.0.0.1:<随机> → 服务器 127.0.0.1:<端口>
   ▼
 服务器上的工作机栈（隔离的 Docker 网络）
-  desktop（GoldCage 桌面，network_mode: service:net）
+  desktop（Workstation 桌面，network_mode: service:net）
       │ 全部流量 → TUN
       ▼
     net（sing-box TUN，cap NET_ADMIN + /dev/net/tun）
@@ -121,7 +119,7 @@ ServerCraft 0.2.0 中加载。可在 `pnpm dev` 时自行在 `index.html` 放一
 
 ```text
 app.json                        ServerCraft 清单
-assets/upstream/                固定版本 GoldCage 源码归档、LICENSE 和 checksum
+assets/workstation-desktop.tar.gz   clean-room 桌面构建上下文归档
 src/
   App.vue                       工作机列表、服务器/Relay 选项、创建/删除/打开编排
   components/
@@ -132,7 +130,7 @@ src/
   api/sdk.ts                    宿主 Plugin SDK 单例
   api/host.ts                   stacks.* / egress.* 的浏览器侧封装
   lib/release.ts                上游、镜像和版本的固定值
-  lib/stack.ts                  GoldCage stack spec 生成器（纯函数）
+  lib/stack.ts                  Workstation stack spec 生成器（纯函数）
   lib/stack.test.ts             工作机栈契约测试（Vitest）
   types/host.ts                 命令/事件类型
   styles.css                    自包含的暗/浅色主题和布局
@@ -143,25 +141,25 @@ src/
 
 ## 发布
 
-1. 把本仓库推到 `imore-fun/servercraft-app-goldcage`，启用 GitHub Actions Pages；
+1. 把本仓库推到 `imore-fun/servercraft-app-workstation`，启用 GitHub Actions Pages；
    `.github/workflows/pages.yml` 会在 `main` / `v*` tag 上构建 `dist/app.js` 并发布。
 2. 更新 `app.json` 的 `version`（以及 bundle URL 的 `?v=`），打不可变 tag。
 3. 在 `servercraft-apps` 的 `marketplace.json` 加：
-   `{ "repo": "imore-fun/servercraft-app-goldcage", "branch": "v0.1.0", "path": "app.json" }`。
+   `{ "repo": "imore-fun/servercraft-app-workstation", "branch": "v0.1.0", "path": "app.json" }`。
 
-`UPSTREAM_SOURCE_URL` 指向本仓库 tag 下的源码归档（jsDelivr 不可变地址）。改 GoldCage 版本
-时，必须同时更新：`UPSTREAM_COMMIT`、重新生成 `assets/upstream/` 中的归档/校验和、
-`UPSTREAM_SOURCE_SHA256`；以及 review `sing-box` 镜像 digest 和 relay-gateway 镜像版本。
+`DESKTOP_SOURCE_URL` 指向本仓库不可变 tag 下的 clean-room 桌面源码归档（jsDelivr 地址）。
+改版本时必须同步重新生成 `assets/workstation-desktop.tar.gz`、更新 `DESKTOP_SOURCE_SHA256`，
+并 review `sing-box` 镜像 digest 和 relay-gateway 镜像版本。
 
 ## 边界
 
 - 第一版**不支持**：hostrun、任意宿主机目录挂载、共享目录、自动部署 RelayCraft、自动更新
-  GoldCage 版本、备份/恢复、团队共享、公网访问、代理认证、工作机配额/计费用量页面。
+  Workstation 版本、备份/恢复、团队共享、公网访问、代理认证、工作机配额/计费用量页面。
 - 一台工作机绑定**一个 Relay 节点**。固定节点不等于固定公网出口 IP；节点离线/吊销时没有
-  fallback，也不退回直连。这是 GoldCage 的产品前提，不是故障。
-- GoldCage 隔离的是 Claude 看到的环境，**不是防恶意代码的安全沙箱**；请遵守 Claude 条款，
+  fallback，也不退回直连。这是 Workstation 的产品前提，不是故障。
+- Workstation 隔离的是 Claude 看到的环境，**不是防恶意代码的安全沙箱**；请遵守 Claude 条款，
   不把它宣传成“防封号”或绝对匿名保证。
 - RelayCraft 的 `relay-gateway` 镜像必须在 ServerCraft 0.2.0 对应版本可用。当前部署所需的
   `stacks.*`/`egress.*` 和旧版 ServerCraft 不兼容。
-- 许可证：见 [UPSTREAM.md](UPSTREAM.md)。本仓库代码不重许可上游 GoldCage；商业发布前需
-  取得上游作者授权。
+- 许可证：新增的 Rust core 与插件代码归项目所有者；第三方运行时（webtop / Selkies /
+  Docker / Claude / Chrome 等）按自己的许可证与条款使用，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

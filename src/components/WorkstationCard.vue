@@ -20,8 +20,8 @@ const emit = defineEmits<{
 
 const name = computed(
   () =>
-    props.summary.title.replace(/^GoldCage\s*[·:：-]\s*/, '').trim() ||
     props.summary.description?.trim() ||
+    props.summary.title.replace(/^Workstation\s*[·:：-]\s*/, '').trim() ||
     props.summary.id
 )
 

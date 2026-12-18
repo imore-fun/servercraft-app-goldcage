@@ -34,7 +34,7 @@ function inlineCssPlugin(): Plugin {
       const escaped = JSON.stringify(css).replace(/<\/style/gi, '<\\/style')
       const injector =
         '(function(){try{var s=document.createElement("style");' +
-        's.setAttribute("data-servercraft-app","goldcage");' +
+        's.setAttribute("data-servercraft-app","workstation");' +
         `s.textContent=${escaped};` +
         'document.head.appendChild(s)}catch(e){console.error("inject css failed",e)}})();\n'
       entry.code = injector + entry.code
@@ -53,7 +53,7 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolvePath('./src/main.ts'),
-      name: 'ServerCraftGoldCageApp',
+      name: 'ServerCraftWorkstationApp',
       formats: ['iife'],
       fileName: () => 'app.js'
     },

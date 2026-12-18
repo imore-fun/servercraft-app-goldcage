@@ -1,7 +1,7 @@
 {
   "schema": "servercraft.app/2",
-  "id": "goldcage",
-  "title": "GoldCage",
+  "id": "workstation",
+  "title": "Workstation",
   "icon": "Lock",
   "category": "tools",
   "description": "在自有服务器上创建、打开和管理隔离的 Claude 工作机",
@@ -26,7 +26,7 @@
   "commands": [
     {
       "id": "open",
-      "title": "GoldCage 工作机"
+      "title": "Workstation 工作机"
     }
   ],
   "window": {

@@ -371,7 +371,7 @@ function submit(): void {
         <div class="create-note">
           <span class="note-mark" aria-hidden="true">i</span>
           <span>
-            服务器需要 Docker Compose、<code>/dev/net/tun</code> 和足够的内存与磁盘。第一次会构建 GoldCage
+            服务器需要 Docker Compose、<code>/dev/net/tun</code> 和足够的内存与磁盘。第一次会构建 Workstation
             桌面镜像，可能下载数 GB，耗时较长；同服务器上的后续工作机可复用镜像。
           </span>
         </div>
