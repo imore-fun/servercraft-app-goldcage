@@ -20,7 +20,7 @@
   ],
   "entry": {
     "type": "bundle",
-    "url": "https://imore-fun.github.io/servercraft-app-goldcage/app.js?v=0.1.0",
+    "url": "https://imore-fun.github.io/servercraft-app-goldcage/app.js?v=workstation-0.1.1",
     "format": "classic"
   },
   "commands": [
