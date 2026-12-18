@@ -41,6 +41,7 @@ const socksHost = ref('host.docker.internal')
 const socksPort = ref<number | string>(7890)
 const memoryLimit = ref('6g')
 const displayScale = ref<1 | 2>(1)
+const resolution = ref('1600x900')
 const buildProxy = ref('')
 const localError = ref('')
 
@@ -87,6 +88,7 @@ function reset(): void {
   localError.value = ''
   memoryLimit.value = '6g'
   displayScale.value = 1
+  resolution.value = '1600x900'
   buildProxy.value = ''
   socksHost.value = 'host.docker.internal'
   socksPort.value = 7890
@@ -138,6 +140,12 @@ function close(): void {
   emit('update:modelValue', false)
 }
 
+function resolutionValue(): { width: number; height: number } | null {
+  const match = /^(\d+)x(\d+)$/.exec(resolution.value)
+  if (!match) return null
+  return { width: Number(match[1]), height: Number(match[2]) }
+}
+
 function submit(): void {
   localError.value = ''
   const nameError = validateWorkstationName(name.value)
@@ -170,6 +178,7 @@ function submit(): void {
       },
       memoryLimit: memoryLimit.value,
       displayScale: displayScale.value,
+      resolution: resolutionValue(),
       buildProxy: buildProxy.value.trim()
     })
     return
@@ -191,6 +200,7 @@ function submit(): void {
     egress: { mode: 'socks5', host: socksHost.value.trim(), port },
     memoryLimit: memoryLimit.value,
     displayScale: displayScale.value,
+    resolution: resolutionValue(),
     buildProxy: buildProxy.value.trim()
   })
 }
@@ -351,6 +361,16 @@ function submit(): void {
               <select id="display-scale" v-model.number="displayScale" class="text-input select-input">
                 <option :value="1">1×（推荐，性能更稳）</option>
                 <option :value="2">2×（更清晰，但更耗带宽）</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="workstation-resolution">桌面分辨率</label>
+              <select id="workstation-resolution" v-model="resolution" class="text-input select-input">
+                <option value="auto">跟随窗口（自动）</option>
+                <option value="1280x720">1280 × 720</option>
+                <option value="1600x900">1600 × 900（推荐）</option>
+                <option value="1920x1080">1920 × 1080</option>
+                <option value="2560x1440">2560 × 1440</option>
               </select>
             </div>
           </div>

@@ -24,6 +24,7 @@ export interface BuildStackInput {
   hostPort: number
   memoryLimit: string
   displayScale: 1 | 2
+  resolution?: { width: number; height: number } | null
   buildProxy?: string
   egress:
     | { kind: 'relay'; binding: RelayEgressBinding }

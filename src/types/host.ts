@@ -305,5 +305,6 @@ export interface CreateWorkstationRequest {
   egress: EgressDraft
   memoryLimit: string
   displayScale: 1 | 2
+  resolution: { width: number; height: number } | null
   buildProxy: string
 }

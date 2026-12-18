@@ -286,6 +286,7 @@ async function createWorkstation(input: CreateWorkstationRequest): Promise<void>
       hostPort,
       memoryLimit: input.memoryLimit,
       displayScale: input.displayScale,
+      resolution: input.resolution,
       buildProxy: input.buildProxy || undefined
     }
     const preflightSpec =
