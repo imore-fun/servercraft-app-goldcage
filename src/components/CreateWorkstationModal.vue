@@ -40,7 +40,7 @@ const nodeId = ref('')
 const socksHost = ref('host.docker.internal')
 const socksPort = ref<number | string>(7890)
 const memoryLimit = ref('6g')
-const displayScale = ref<1 | 2>(2)
+const displayScale = ref<1 | 2>(1)
 const buildProxy = ref('')
 const localError = ref('')
 
@@ -86,7 +86,7 @@ function reset(): void {
   name.value = ''
   localError.value = ''
   memoryLimit.value = '6g'
-  displayScale.value = 2
+  displayScale.value = 1
   buildProxy.value = ''
   socksHost.value = 'host.docker.internal'
   socksPort.value = 7890
@@ -349,8 +349,8 @@ function submit(): void {
             <div class="form-field">
               <label class="field-label" for="display-scale">显示倍率</label>
               <select id="display-scale" v-model.number="displayScale" class="text-input select-input">
-                <option :value="2">2×（Retina / 4K）</option>
-                <option :value="1">1×（1080p）</option>
+                <option :value="1">1×（推荐，性能更稳）</option>
+                <option :value="2">2×（更清晰，但更耗带宽）</option>
               </select>
             </div>
           </div>
